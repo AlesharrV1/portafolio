@@ -1,0 +1,233 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Bi from '../components/Bi.astro';
+import { profile, skills, experience, projects, education, certifications, softSkills, languages, quasarbo } from '../data/content';
+const pad = (n: number) => String(n).padStart(2, '0');
+const stats = [
+  { n: projects.length, l: { es: 'Proyectos', en: 'Projects' } },
+  { n: 3, l: { es: 'Empresas y equipos', en: 'Companies & teams' } },
+  { n: certifications.length, l: { es: 'Certificaciones', en: 'Certifications' } },
+];
+---
+<Layout title={`${profile.name} · ${profile.role.es}`} description={profile.summary.es}>
+  <div class="loader" aria-hidden="true"><span class="loader-name">LUIS GERMAN®</span><span class="loader-count"><b id="loader-n">0</b>%</span></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="rails" aria-hidden="true"></div>
+
+  <header class="top">
+    <a href="#top" class="brand">LUIS GERMAN<sup>®</sup></a>
+    <nav>
+      <a href="#about"><Bi es="Sobre mí" en="About" /></a>
+      <a href="#work"><Bi es="Proyectos" en="Work" /></a>
+      <a href="#experience"><Bi es="Experiencia" en="Experience" /></a>
+      <a href="#quasarbo">Quasarbo</a>
+      <a href="#credentials"><Bi es="Formación" en="Education" /></a>
+    </nav>
+    <div class="top-r">
+      <button id="lang-toggle" aria-label="Cambiar idioma / Change language"><span class="es">EN</span><span class="en">ES</span></button>
+      <a href="#contact" class="btn-red"><Bi es="Hablemos" en="Let's talk" /></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="smoke" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="hero-tag" data-hero>
+        <Bi es="Sistemas que <em>se quedan</em><br/>en producción." en="Systems that <em>stay</em><br/>in production." />
+      </p>
+      <h1 class="hero-name" aria-label={profile.name}>
+        <span class="ln"><span>LUIS GERMAN</span></span>
+        <span class="ln"><span class="outline">QUINTELA</span></span>
+      </h1>
+      <div class="hero-photo" data-hero-photo><img src={profile.photo} alt={profile.name} width="640" height="640" fetchpriority="high" /></div>
+      <div class="hero-meta" data-hero>
+        <p class="hero-role"><Bi es={profile.role.es} en={profile.role.en} /></p>
+        <p class="hero-loc">{profile.location} · <span id="clock">--:--</span></p>
+      </div>
+      <div class="hero-links" data-hero>
+        <a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href={profile.github} target="_blank" rel="noopener">GitHub ↗</a>
+        <a href={quasarbo.url} target="_blank" rel="noopener">Quasarbo ↗</a>
+      </div>
+      <div class="scroll-cue" data-hero><i></i><Bi es="Scroll" en="Scroll" /></div>
+    </section>
+
+    <!-- STATS -->
+    <section class="strip">
+      <div class="wrap stats">
+        {stats.map((s) => (
+          <div class="stat" data-reveal><b class="num" data-count={s.n}>{pad(s.n)}</b><span class="plus">+</span><small><Bi es={s.l.es} en={s.l.en} /></small></div>
+        ))}
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="sec">
+      <div class="wrap grid-side">
+        <aside class="side" data-reveal><span class="brand-mini">LG®</span></aside>
+        <div>
+          <p class="eyebrow" data-reveal><Bi es="Sobre <em>mí</em>" en="About <em>me</em>" /></p>
+          <h2 class="statement">
+            <Bi es="Construyo ERPs, sistemas de ventas y apps web y móviles que funcionan en negocios reales. Del análisis de requisitos al despliegue." en="I build ERPs, point-of-sale systems and web & mobile apps that run in real businesses. From requirements analysis to deployment." />
+          </h2>
+          <div class="about-cols">
+            <p class="body" data-reveal><Bi es={profile.summary.es} en={profile.summary.en} /></p>
+            <div data-reveal>
+              <p class="mini-title"><Bi es="Soft skills" en="Soft skills" /></p>
+              <ul class="ticks">{softSkills.map((s) => <li><Bi es={s.es} en={s.en} /></li>)}</ul>
+              <p class="mini-title" style="margin-top:28px"><Bi es="Idiomas" en="Languages" /></p>
+              <ul class="ticks">{languages.map((l) => <li><Bi es={l.es} en={l.en} /></li>)}</ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="sec tight">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal><Bi es="Stack <em>técnico</em>" en="Tech <em>stack</em>" /></p>
+        <div class="skill-rows">
+          {skills.map((s, i) => (
+            <div class="skill-row" data-reveal>
+              <span class="idx">{pad(i + 1)}</span>
+              <h3><Bi es={s.group.es} en={s.group.en} /></h3>
+              <ul class="tech">{s.items.map((i) => (
+                <li class={i.mono ? 'mono' : ''}><img src={i.icon} alt="" loading="lazy" /><span>{i.name}</span></li>
+              ))}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="sec">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal><Bi es="Experiencia" en="<em>Experience</em>" /></p>
+        <h2 class="title"><span class="ln"><span><Bi es="Dónde he <em>trabajado</em>" en="Where I've <em>worked</em>" /></span></span></h2>
+        <div class="jobs">
+          {experience.map((j, i) => (
+            <article class="job" data-reveal>
+              <span class="bignum">{pad(i + 1)}</span>
+              <div class="job-when"><Bi es={j.period.es} en={j.period.en} /></div>
+              <div class="job-main">
+                <h3>{j.logo && <img src={j.logo} alt="" />}<span><Bi es={j.role.es} en={j.role.en} /></span></h3>
+                <p class="job-co">{j.company} — <Bi es={j.meta.es} en={j.meta.en} /></p>
+                <ul>{j.points.map((p) => <li><Bi es={p.es} en={p.en} /></li>)}</ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" class="work">
+      <div class="work-head wrap">
+        <p class="eyebrow"><Bi es="Trabajo <em>seleccionado</em>" en="Selected <em>work</em>" /></p>
+        <h2 class="title"><span class="ln"><span><Bi es="Proyectos" en="Projects" /></span></span></h2>
+      </div>
+      <div class="work-pin">
+        <div class="work-track">
+          {projects.map((p, i) => {
+            const Tag = p.url ? 'a' : 'div';
+            return (
+              <Tag class="pcard" {...(p.url ? { href: p.url, target: '_blank', rel: 'noopener' } : {})}>
+                <div class="pimg">
+                  {p.image ? <img src={p.image} alt={p.name} loading="lazy" /> : <div class="pph"><span>{p.name.slice(0, 2).toUpperCase()}</span></div>}
+                  <span class="pnum">{pad(i + 1)}</span>
+                </div>
+                <div class="pinfo">
+                  <div class="prow"><h3>{p.name}</h3><span class="pyear">{typeof p.year === 'string' ? p.year : <Bi es={p.year.es} en={p.year.en} />}</span></div>
+                  <p><Bi es={p.desc.es} en={p.desc.en} /></p>
+                  <div class="ptags">{p.stack.map((s) => <span>{s}</span>)}</div>
+                </div>
+              </Tag>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- QUASARBO -->
+    <section id="quasarbo" class="sec">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal><Bi es="Mi <em>equipo</em>" en="My <em>team</em>" /></p>
+        <h2 class="title"><span class="ln"><span>QUASARBO<sup>®</sup></span></span></h2>
+        <div class="q-grid">
+          <div data-reveal>
+            <p class="chip-red"><Bi es={quasarbo.role.es} en={quasarbo.role.en} /></p>
+            <p class="body"><Bi es={quasarbo.blurb.es} en={quasarbo.blurb.en} /></p>
+            <ul class="ticks" style="margin-top:24px">{quasarbo.areas.map((a) => <li><Bi es={a.es} en={a.en} /></li>)}</ul>
+            <div class="links-row">
+              <a class="ulink" href={quasarbo.url} target="_blank" rel="noopener">quasarbo.com →</a>
+              <a class="ulink" href={quasarbo.profile} target="_blank" rel="noopener"><Bi es="Mi perfil" en="My profile" /> →</a>
+            </div>
+          </div>
+          <div>
+            <p class="mini-title" data-reveal><Bi es="Proyectos publicados" en="Published work" /></p>
+            {quasarbo.work.map((w) => (
+              <a class="rowlink" href={w.url} target="_blank" rel="noopener" data-reveal>
+                <span class="rl-name">{w.name}</span><span class="rl-desc"><Bi es={w.desc.es} en={w.desc.en} /></span><span class="rl-arrow">↗</span>
+              </a>
+            ))}
+            <p class="mini-title" style="margin-top:36px" data-reveal><Bi es="El equipo" en="The team" /></p>
+            {quasarbo.team.map((m) => (
+              <a class="rowlink" href={m.url} target="_blank" rel="noopener" data-reveal>
+                <span class="rl-name">{m.name}</span><span class="rl-desc"><Bi es={m.role.es} en={m.role.en} /></span><span class="rl-arrow">↗</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREDENTIALS -->
+    <section id="credentials" class="sec">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal><Bi es="Formación y <em>certificaciones</em>" en="Education & <em>certifications</em>" /></p>
+        <h2 class="title"><span class="ln"><span><Bi es="Siempre <em>aprendiendo</em>" en="Always <em>learning</em>" /></span></span></h2>
+        <div class="edu">
+          {education.map((e) => (
+            <div class="edu-row" data-reveal>
+              <img class="edu-logo" src={e.logo} alt={e.place} />
+              <h3><Bi es={e.title.es} en={e.title.en} /></h3>
+              <p>{e.place}</p>
+              <span>{e.period ? <Bi es={e.period.es} en={e.period.en} /> : ''}</span>
+            </div>
+          ))}
+        </div>
+        <ul class="certs">
+          {certifications.map((c) => (
+            <li data-reveal>
+              {c.image ? <a href={c.image} target="_blank" rel="noopener" class={`thumb ${c.fit ?? ""}`}><img src={c.image} alt={c.name} loading="lazy" /></a> : <span class="thumb empty"></span>}
+              <div class="ct"><strong>{c.name}</strong><small>{c.issuer}{c.date ? ` · ${c.date}` : ''}</small></div>
+              {c.logo ? <img class="lg" src={c.logo} alt={c.issuer} /> : <span class="ini">{c.issuer.slice(0, 2).toUpperCase()}</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal><Bi es="Contacto" en="<em>Contact</em>" /></p>
+        <h2 class="mega">
+          <span class="ln"><span><Bi es="Hagamos algo" en="Let's build" /></span></span>
+          <span class="ln"><span class="outline"><Bi es="que funcione." en="something real." /></span></span>
+        </h2>
+        <a class="mail" href={`mailto:${profile.email}`} data-reveal>{profile.email} <i>↗</i></a>
+        <div class="links-row" data-reveal>
+          <a class="ulink" href={`https://wa.me/591${profile.phone}`} target="_blank" rel="noopener">WhatsApp →</a>
+          <a class="ulink" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn →</a>
+          <a class="ulink" href={profile.github} target="_blank" rel="noopener">GitHub →</a>
+        </div>
+      </div>
+      <footer class="wrap foot"><span>© {new Date().getFullYear()} {profile.name}</span><span>Santa Cruz, Bolivia</span></footer>
+    </section>
+  </main>
+</Layout>
