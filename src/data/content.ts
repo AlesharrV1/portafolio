@@ -110,7 +110,7 @@ export const certifications = [
   { name: 'Introduction to Cybersecurity', issuer: 'Cisco', date: '2025-03', logo: '/img/logos/cisco.svg', image: '/img/certs/cybersecurity.png', fit: 'contain' },
   { name: 'CCNA: Introduction to Networks', issuer: 'Cisco', date: '2024-02', logo: '/img/logos/cisco.svg', image: '/img/certs/ccna-itn.png', fit: 'contain' },
   { name: 'IT Essentials', issuer: 'Cisco', date: '2023-08', logo: '/img/logos/cisco.svg', image: '/img/certs/it-essentials.png', fit: 'contain' },
-  { name: 'React Native con Expo', issuer: 'Udemy', logo: '/img/logos/udemy.svg', image: '/img/logos/react.svg', fit: 'contain' },
+  { name: 'React Native Expo: Aplicaciones nativas para iOS y Android', issuer: 'Udemy', date: '2025-11', logo: '/img/logos/react.svg', image: '/img/certs/react-native-expo.jpg', url: 'https://www.udemy.com/certificate/UC-448af2c9-9e0c-4d82-a996-8e73ce1ad0ea/' },
   { name: 'Texturizado estilizado para videojuegos con Blender', issuer: 'Udemy', date: '2022-11', logo: '/img/logos/blender.svg', image: '/img/certs/blender-texturizado.jpg', url: 'https://www.udemy.com/certificate/UC-ee56ccc7-6da1-41b9-ac02-a1d563215851/' },
   { name: 'Creación de personaje estilizado en Blender', issuer: 'Udemy', date: '2022-11', logo: '/img/logos/blender.svg', image: '/img/certs/blender-personaje.jpg', url: 'https://www.udemy.com/certificate/UC-a57eb23f-0fde-4adc-b9ce-024cf99b714f/' },
   { name: 'Liderando con Inteligencia Artificial · Santa Cruz 2026', issuer: 'Vital Dignity Academy', date: '2026-11', image: '/img/certs/liderando-ia.jpg' },
