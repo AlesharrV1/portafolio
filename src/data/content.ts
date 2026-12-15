@@ -10,7 +10,7 @@ export const profile = {
   email: 'quintelabarrientoscristian@gmail.com',
   linkedin: 'https://www.linkedin.com/in/luis-german-quintela-barrientos-37970a248/',
   github: 'https://github.com/AlesharrDev',
-  photo: '/img/me.webp',
+  photo: '/img/me-cut.webp',
 };
 
 const t = (name: string, icon: string, mono = false) => ({ name, icon: `/img/tech/${icon.includes('.') ? icon : icon + '.svg'}`, mono });
