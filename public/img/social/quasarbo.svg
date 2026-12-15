@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 1200" width="1200" height="1200" role="img" aria-label="QUASARBO icono azul luminoso">
+<defs>
+ <radialGradient id="halo"><stop stop-color="#00ccff" stop-opacity=".42"/><stop offset=".35" stop-color="#0476dd" stop-opacity=".16"/><stop offset="1" stop-color="#0476dd" stop-opacity="0"/></radialGradient>
+ <linearGradient id="blade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4ffff"/><stop offset=".2" stop-color="#80f8ff"/><stop offset=".45" stop-color="#16b6fb"/><stop offset=".75" stop-color="#0664db"/><stop offset="1" stop-color="#021b57"/></linearGradient>
+ <linearGradient id="arc" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#04a9ff"/><stop offset=".3" stop-color="#b6ffff"/><stop offset=".52" stop-color="#f0ffff"/><stop offset=".75" stop-color="#17b7ff"/><stop offset="1" stop-color="#0761b9"/></linearGradient>
+ <radialGradient id="core"><stop stop-color="#fff"/><stop offset=".17" stop-color="#f4ffff"/><stop offset=".39" stop-color="#79f7ff"/><stop offset=".7" stop-color="#02c8ff"/><stop offset="1" stop-color="#0274e3" stop-opacity="0"/></radialGradient>
+ <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="15"/></filter>
+ <filter id="soft" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+ <path id="beam" d="M 554 550 Q 456 454 77 77 Q 368 302 578 537 Z"/>
+ <path id="spark" d="M600 329 C615 505 630 570 852 600 C630 615 615 697 600 864 C584 691 566 616 349 600 C569 581 583 511 600 329Z"/>
+ <path id="outerTop" d="M379 262 Q600 93 821 262"/>
+ <path id="innerTop" d="M397 329 Q600 187 803 329"/>
+ <path id="outerSide" d="M262 380 Q115 600 262 820"/>
+ <path id="innerSide" d="M329 398 Q192 600 329 802"/>
+</defs>
+<circle cx="600" cy="600" r="440" fill="url(#halo)"/>
+<!-- Glowing blade edges; fourfold rotational symmetry -->
+<g transform="rotate(0 600 600)"><use xlink:href="#beam" fill="#00b9ff" filter="url(#glow)" opacity=".7"/><use xlink:href="#beam" fill="url(#blade)" stroke="#2cecff" stroke-width="1.6"/><path d="M77 77L563 546" stroke="#e6ffff" stroke-width="2.6" opacity=".85"/></g>
+<g transform="rotate(90 600 600)"><use xlink:href="#beam" fill="#00b9ff" filter="url(#glow)" opacity=".7"/><use xlink:href="#beam" fill="url(#blade)" stroke="#2cecff" stroke-width="1.6"/><path d="M77 77L563 546" stroke="#e6ffff" stroke-width="2.6" opacity=".85"/></g>
+<g transform="rotate(180 600 600)"><use xlink:href="#beam" fill="#00b9ff" filter="url(#glow)" opacity=".7"/><use xlink:href="#beam" fill="url(#blade)" stroke="#2cecff" stroke-width="1.6"/><path d="M77 77L563 546" stroke="#e6ffff" stroke-width="2.6" opacity=".85"/></g>
+<g transform="rotate(270 600 600)"><use xlink:href="#beam" fill="#00b9ff" filter="url(#glow)" opacity=".7"/><use xlink:href="#beam" fill="url(#blade)" stroke="#2cecff" stroke-width="1.6"/><path d="M77 77L563 546" stroke="#e6ffff" stroke-width="2.6" opacity=".85"/></g>
+<!-- Two pairs of orbit arcs on four sides -->
+<g fill="none" stroke-linecap="butt">
+ <g stroke="#078efa" opacity=".8" filter="url(#soft)" stroke-width="23"><use xlink:href="#outerTop"/><use xlink:href="#outerTop" transform="rotate(180 600 600)"/><use xlink:href="#outerSide"/><use xlink:href="#outerSide" transform="rotate(180 600 600)"/></g>
+ <g stroke="url(#arc)" stroke-width="19"><use xlink:href="#outerTop"/><use xlink:href="#outerTop" transform="rotate(180 600 600)"/><use xlink:href="#outerSide"/><use xlink:href="#outerSide" transform="rotate(180 600 600)"/></g>
+ <g stroke="#e2ffff" stroke-width="3" opacity=".85"><use xlink:href="#outerTop"/><use xlink:href="#outerTop" transform="rotate(180 600 600)"/><use xlink:href="#outerSide"/><use xlink:href="#outerSide" transform="rotate(180 600 600)"/></g>
+ <g stroke="#078efa" opacity=".8" filter="url(#soft)" stroke-width="18"><use xlink:href="#innerTop"/><use xlink:href="#innerTop" transform="rotate(180 600 600)"/><use xlink:href="#innerSide"/><use xlink:href="#innerSide" transform="rotate(180 600 600)"/></g>
+ <g stroke="url(#arc)" stroke-width="13"><use xlink:href="#innerTop"/><use xlink:href="#innerTop" transform="rotate(180 600 600)"/><use xlink:href="#innerSide"/><use xlink:href="#innerSide" transform="rotate(180 600 600)"/></g>
+ <g stroke="#fff" stroke-width="2" opacity=".75"><use xlink:href="#innerTop"/><use xlink:href="#innerTop" transform="rotate(180 600 600)"/><use xlink:href="#innerSide"/><use xlink:href="#innerSide" transform="rotate(180 600 600)"/></g>
+</g>
+<!-- Central white-hot four-point quasar -->
+<circle cx="600" cy="600" r="178" fill="url(#core)" opacity=".47" filter="url(#glow)"/>
+<use xlink:href="#spark" fill="#0baeff" filter="url(#glow)" opacity=".95"/>
+<use xlink:href="#spark" fill="url(#core)" stroke="#78faff" stroke-width="2"/>
+<path d="M347 600H853 M600 331V864" fill="none" stroke="#5fefff" stroke-width="1.4" opacity=".6"/>
+<circle cx="600" cy="600" r="48" fill="#e8ffff" filter="url(#soft)"/>
+<circle cx="600" cy="600" r="25" fill="#fff"/>
+</svg>
